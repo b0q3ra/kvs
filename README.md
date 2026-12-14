@@ -248,7 +248,7 @@ TODO
 
 Now we are finally going to begin implementing the beginnings of a real database
 by reading and writing from disk. You will use [`serde`] to serialize the "set"
-and "rm" commands to a string, and the standard file I/O APIs to write it to
+and "rm" commands to a str`ing, and the sta`ndard file I/O APIs to write it to
 disk.
 
 [`serde`]: https://serde.rs/

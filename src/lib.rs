@@ -1,7 +1,6 @@
 mod error;
 
 use std::{collections::HashMap, path::Path};
-
 pub use error::{KVSError, Result};
 
 #[derive(Default)]
