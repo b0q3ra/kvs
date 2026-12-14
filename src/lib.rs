@@ -2,7 +2,23 @@
 
 //! A simple key/value store.
 
-use std::collections::HashMap;
+use std::{collections::HashMap, path::Path};
+
+/// Wraps the standard `Result` with `std::io::Error`.
+///
+/// # Examples
+///
+/// ```
+/// use kvs::Result;
+///
+/// let res: Result<&str> = Ok("hello");
+///
+/// assert!(res.is_ok());
+/// assert_eq!(res.unwrap(), "hello");
+/// ```
+pub type Result<T> = std::result::Result<T, std::io::Error>;
+
+
 
 /// Stores key/value pairs in memory.
 ///
@@ -27,6 +43,10 @@ pub struct KvStore {
     map: HashMap<String, String>,
 }
 
+
+
+
+
 impl KvStore {
     /// Creates a new, empty `KvStore`.
     pub fn new() -> Self {
@@ -48,8 +68,9 @@ impl KvStore {
     /// store.set("key1".to_string(), "value2".to_string());
     /// assert_eq!(store.get("key1".to_string()), Some("value2".to_string()));
     /// ```
-    pub fn set(&mut self, key: String, value: String) {
+    pub fn set(&mut self, key: String, value: String) -> Result<()> {
         self.map.insert(key, value);
+        return Ok(());
     }
 
     /// Gets the string value of a string key, or `None` if the key does not exist.
@@ -63,8 +84,8 @@ impl KvStore {
     /// assert_eq!(store.get("key".to_string()), Some("value".to_string()));
     /// assert_eq!(store.get("other".to_string()), None);
     /// ```
-    pub fn get(&self, key: String) -> Option<String> {
-        self.map.get(&key).cloned()
+    pub fn get(&self, key: String) -> Result<Option<String>> {
+        return Ok(self.map.get(&key).cloned());
     }
 
     /// Removes a given key.
@@ -80,7 +101,23 @@ impl KvStore {
     /// store.remove("key".to_string());
     /// assert_eq!(store.get("key".to_string()), None);
     /// ```
-    pub fn remove(&mut self, key: String) {
+    pub fn remove(&mut self, key: String) -> Result<()> {
         self.map.remove(&key);
+        return Ok(());
+    }
+
+    /// Open file.
+    ///
+    /// If the file does not exist, return None
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// ```
+    pub fn open(path: &Path) -> Result<KvStore> {
+        return Ok(KvStore::new())
     }
 }
+
+
+

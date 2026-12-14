@@ -2,7 +2,7 @@ use clap::Arg;
 use clap::Command;
 use kvs::KvStore;
 
-fn main() {
+fn main() -> kvs::Result<()> {
     let matches = parse_args().get_matches();
     let mut store = KvStore::new();
 
@@ -12,20 +12,20 @@ fn main() {
             let value = args.get_one::<String>("value").unwrap();
             println!("set {key} = {value}");
 
-            store.set(key.to_string(), value.to_string());
-            panic!("unimplemented");
+            store.set(key.to_string(), value.to_string())?;
+            Ok(())
         }
         Some(("get", args)) => {
             println!("get {}", args.get_one::<String>("key").unwrap());
             let key = args.get_one::<String>("key").unwrap();
-            store.get(key.to_string());
-            panic!("unimplemented");
+            store.get(key.to_string())?;
+            Ok(())
         }
         Some(("rm", args)) => {
             println!("remove {}", args.get_one::<String>("key").unwrap());
             let key = args.get_one::<String>("key").unwrap();
-            store.remove(key.to_string());
-            panic!("unimplemented");
+            store.remove(key.to_string())?;
+            Ok(())
         }
         _ => unreachable!(),
     }
